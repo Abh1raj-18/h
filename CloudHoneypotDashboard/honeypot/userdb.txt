@@ -1,0 +1,5 @@
+# Cowrie lab login rules   format:  username:x:password   ('*' = anything, '!' = deny)
+# The lab test generator uses the DUMMY passwords below. Never put real passwords here.
+*:x:!labfail
+*:x:!labfail2
+*:x:*

@@ -1,0 +1,21 @@
+# Cowrie SSH honeypot - LOCAL LAB ONLY.
+# The published port is bound to 127.0.0.1, so only this computer can reach it.
+services:
+  cowrie:
+    image: cowrie/cowrie:latest
+    container_name: lab-cowrie
+    restart: "no"
+    ports:
+      - "127.0.0.1:${COWRIE_PORT:-2222}:2222"      # host side is localhost only
+    volumes:
+      # Only these project paths are mounted - no home folder, no Docker socket.
+      - ./data/cowrie-logs:/cowrie/cowrie-git/var/log/cowrie
+      - ./honeypot/cowrie.cfg:/cowrie/cowrie-git/etc/cowrie.cfg:ro
+      - ./honeypot/userdb.txt:/cowrie/cowrie-git/etc/userdb.txt:ro
+    cap_drop:
+      - ALL                       # drop every Linux capability (Cowrie does not need them on port 2222)
+    security_opt:
+      - no-new-privileges:true
+    pids_limit: 200
+    mem_limit: 512m
+    cpus: 1.0
